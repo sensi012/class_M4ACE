@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Your Details</title>
+    <style>
+        /* ----- Modern, clean styling ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            padding: 40px 35px;
+            max-width: 480px;
+            width: 100%;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 28px;
+            border-left: 4px solid #5a67d8;
+            padding-left: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 6px;
+        }
+
+        label .required {
+            color: #e53e3e;
+            margin-left: 2px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 15px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            background: #f7fafc;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+            color: #2d3748;
+        }
+
+        input:focus, select:focus {
+            border-color: #5a67d8;
+            box-shadow: 0 0 0 3px rgba(90, 103, 216, 0.2);
+            background: white;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a5568' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: #5a67d8;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-submit:hover {
+            background: #4c51bf;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        .btn-submit:disabled {
+            background: #a0aec0;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ----- Message / response area ----- */
+        #response-area {
+            margin-top: 24px;
+            padding: 16px;
+            border-radius: 10px;
+            display: none;
+            font-size: 14px;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        #response-area.success {
+            display: block;
+            background: #f0fff4;
+            border-left: 5px solid #38a169;
+            color: #22543d;
+        }
+
+        #response-area.error {
+            display: block;
+            background: #fff5f5;
+            border-left: 5px solid #e53e3e;
+            color: #9b2c2c;
+        }
+
+        #response-area.loading {
+            display: block;
+            background: #ebf8ff;
+            border-left: 5px solid #3182ce;
+            color: #2a4365;
+        }
+
+        /* ----- Spinner inside loading ----- */
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid #bee3f8;
+            border-top: 2.5px solid #3182ce;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ----- Responsive tweaks ----- */
+        @media (max-width: 480px) {
+            .card { padding: 28px 20px; }
+            h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>✏️ Your Details</h1>
+        <div class="subtitle">Please fill in all required fields</div>
+
+        <!-- The form -->
+        <form id="userForm" novalidate>
+            <div class="form-group">
+                <label for="name">Full Name <span class="required">*</span></label>
+                <input type="text" id="name" placeholder="e.g. Jane Doe" required>
+            </div>
+
+            <div class="form-group">
+                <label for="sex">Sex <span class="required">*</span></label>
+                <select id="sex" required>
+                    <option value="">— Select —</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Non-binary">Non-binary</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="relationship_status">Relationship Status <span class="required">*</span></label>
+                <select id="relationship_status" required>
+                    <option value="">— Select —</option>
+                    <option value="Single">Single</option>
+                    <option value="In a relationship">In a relationship</option>
+                    <option value="Engaged">Engaged</option>
+                    <option value="Married">Married</option>
+                    <option value="Divorced">Divorced</option>
+                    <option value="Widowed">Widowed</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="school">School / University <span class="required">*</span></label>
+                <input type="text" id="school" placeholder="e.g. MIT, Stanford, etc." required>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">Submit</button>
+        </form>
+
+        <!-- Response message will appear here -->
+        <div id="response-area"></div>
+    </div>
+
+    <script>
+        (function() {
+            // ------------------------------------------------------------
+            //  🔴 IMPORTANT: Replace this URL with your actual API Gateway endpoint
+            // ------------------------------------------------------------
+            const API_URL = 'https://your-api-id.execute-api.region.amazonaws.com/prod/your-resource';
+
+            const form = document.getElementById('userForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const responseArea = document.getElementById('response-area');
+
+            // Helper: show a message in the response area
+            function showMessage(message, type = 'success') {
+                responseArea.className = type; // 'success', 'error', or 'loading'
+                responseArea.style.display = 'block';
+                responseArea.innerHTML = message;
+            }
+
+            // Helper: clear the response area (hide it)
+            function clearMessage() {
+                responseArea.style.display = 'none';
+                responseArea.className = '';
+                responseArea.innerHTML = '';
+            }
+
+            // Helper: set button loading state
+            function setLoading(isLoading) {
+                submitBtn.disabled = isLoading;
+                submitBtn.textContent = isLoading ? 'Submitting...' : 'Submit';
+            }
+
+            // Form submit handler
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault(); // Prevent page reload
+
+                // Gather form data using the exact keys expected by the Lambda
+                const payload = {
+                    name: document.getElementById('name').value.trim(),
+                    sex: document.getElementById('sex').value,
+                    relationship_status: document.getElementById('relationship_status').value,
+                    school: document.getElementById('school').value.trim()
+                };
+
+                // Basic client-side validation (check for empty values)
+                for (const [key, value] of Object.entries(payload)) {
+                    if (!value) {
+                        showMessage(`❌ Please fill in the "${key.replace('_', ' ')}" field.`, 'error');
+                        return;
+                    }
+                }
+
+                // Clear any previous message and show loading state
+                clearMessage();
+                setLoading(true);
+                showMessage('<span class="spinner"></span> Sending data to server...', 'loading');
+
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(payload),
+                    });
+
+                    // Parse the response body (Lambda returns JSON)
+                    const responseData = await response.json();
+
+                    // Remove loading state
+                    setLoading(false);
+
+                    if (response.ok) {
+                        // Success: display the returned data
+                        const pretty = JSON.stringify(responseData, null, 2);
+                        showMessage(
+                            `✅ <strong>Success!</strong> Data received.<br><br>` +
+                            `<pre style="background:#edf2f7; padding:12px; border-radius:8px; margin-top:8px; font-size:13px; overflow-x:auto;">${pretty}</pre>`,
+                            'success'
+                        );
+                        // Optionally reset the form after success
+                        // form.reset();
+                    } else {
+                        // Server responded with a non-2xx status (e.g., 400 from Lambda)
+                        const errorMsg = responseData.error || responseData.message || 'Unknown server error';
+                        showMessage(`❌ <strong>Error ${response.status}:</strong> ${errorMsg}`, 'error');
+                    }
+                } catch (error) {
+                    // Network errors, CORS issues, or invalid JSON
+                    setLoading(false);
+                    console.error('Fetch error:', error);
+                    showMessage(
+                        `❌ <strong>Network / CORS error.</strong> ` +
+                        `Please verify your API Gateway URL, ensure CORS is enabled, ` +
+                        `and check your internet connection.<br><br>` +
+                        `<span style="font-size:13px; color:#718096;">Details: ${error.message}</span>`,
+                        'error'
+                    );
+                }
+            });
+
+            // Optional: Clear the message when user starts typing again
+            document.querySelectorAll('input, select').forEach(el => {
+                el.addEventListener('input', () => {
+                    if (responseArea.style.display !== 'none' && !responseArea.classList.contains('loading')) {
+                        clearMessage();
+                    }
+                });
+            });
+
+            console.log('✨ Form ready. Please update API_URL before using.');
+        })();
+    </script>
+
+</body>
+</html>
